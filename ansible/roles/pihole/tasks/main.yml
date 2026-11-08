@@ -1,0 +1,42 @@
+
+---
+- name: Instalar dependencias de Pi-hole
+  ansible.builtin.apt:
+    name:
+      - curl
+      - ca-certificates
+    state: present
+    update_cache: true
+
+- name: Crear directorio de Pi-hole
+  ansible.builtin.file:
+    path: /etc/pihole
+    state: directory
+    mode: "0755"
+
+- name: Preparar configuracion inicial
+  ansible.builtin.copy:
+    dest: /etc/pihole/pihole.toml
+    content: |
+      [dns]
+      upstreams = ["1.1.1.1", "9.9.9.9"]
+      listeningMode = "LOCAL"
+    mode: "0644"
+    force: false
+
+- name: Descargar instalador
+  ansible.builtin.get_url:
+    url: https://install.pi-hole.net
+    dest: /root/install-pihole.sh
+    mode: "0750"
+
+- name: Instalar Pi-hole
+  ansible.builtin.command:
+    cmd: /bin/bash /root/install-pihole.sh --unattended
+    creates: /usr/local/bin/pihole
+
+- name: Activar Pi-hole
+  ansible.builtin.systemd:
+    name: pihole-FTL
+    state: started
+    enabled: true

@@ -1,0 +1,8 @@
+
+---
+- name: Instalar herramientas basicas
+  ansible.builtin.apt:
+    name:
+      - htop
+    state: present
+    update_cache: true

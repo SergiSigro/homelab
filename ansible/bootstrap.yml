@@ -1,0 +1,8 @@
+
+---
+- name: Preparar servidores del homelab
+  hosts: homelab
+  become: true
+
+  roles:
+    - common

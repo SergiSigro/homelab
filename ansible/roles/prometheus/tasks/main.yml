@@ -1,0 +1,21 @@
+
+---
+- name: Instalar Prometheus y Node Exporter
+  ansible.builtin.apt:
+    name:
+      - prometheus
+      - prometheus-node-exporter
+    state: present
+    update_cache: true
+
+- name: Asegurar que Prometheus esta funcionando
+  ansible.builtin.systemd:
+    name: prometheus
+    state: started
+    enabled: true
+
+- name: Asegurar que Node Exporter esta funcionando
+  ansible.builtin.systemd:
+    name: prometheus-node-exporter
+    state: started
+    enabled: true

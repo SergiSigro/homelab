@@ -1,0 +1,25 @@
+
+---
+- name: Preparar los servidores
+  hosts: dns:monitoring
+  become: true
+  roles:
+    - common
+
+- name: Configurar Pi-hole
+  hosts: dns
+  become: true
+  roles:
+    - pihole
+
+- name: Configurar Prometheus
+  hosts: prometheus
+  become: true
+  roles:
+    - prometheus
+
+- name: Configurar Grafana
+  hosts: grafana
+  become: true
+  roles:
+    - grafana
